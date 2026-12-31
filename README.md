@@ -3,7 +3,7 @@
 A data pipeline that collects Malaysian fuel price data, cleans it and
 stores it in PostgreSQL for analysis.
 
-**Status:** In progress. Data exploration done, database next.
+**Status:** In progress. Data loads into PostgreSQL, automation next.
 
 ## Data source
 
@@ -30,16 +30,26 @@ from data.gov.my (CC BY 4.0), updated weekly.
 
 ## How to run
 
-```bash
+You need Python and [Docker](https://docs.docker.com/get-docker/) installed, with Docker running.
+
+```powershell
 python -m venv .venv
 .venv\Scripts\activate
-pip install pandas
-python explore.py
+pip install -r requirements.txt
+copy .env.example .env
+
+docker run --name costdb -e POSTGRES_PASSWORD=your_password_here -e POSTGRES_DB=costdb -p 5432:5432 -v costdata:/var/lib/postgresql/data -d postgres:16
+
+# Wait a few seconds for PostgreSQL to start before the next step
+Get-Content schema.sql | docker exec -i costdb psql -U postgres -d costdb
+python load.py
 ```
+
+To reproduce the findings above, run `python explore.py` (no database needed).
 
 ## Roadmap
 
 - [x] Explore the data
-- [ ] Load into PostgreSQL
+- [x] Load into PostgreSQL
 - [ ] Automate with Airflow
 - [ ] Build a dashboard
