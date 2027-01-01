@@ -38,7 +38,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env
 
-docker run --name costdb -e POSTGRES_PASSWORD=your_password_here -e POSTGRES_DB=costdb -p 5432:5432 -v costdata:/var/lib/postgresql/data -d postgres:16
+docker run --name costdb -e POSTGRES_PASSWORD=your_password_here -e POSTGRES_DB=costdb -p 5433:5432 -v costdata:/var/lib/postgresql/data -d postgres:16
 
 # Wait a few seconds for PostgreSQL to start before the next step
 Get-Content schema.sql | docker exec -i costdb psql -U postgres -d costdb

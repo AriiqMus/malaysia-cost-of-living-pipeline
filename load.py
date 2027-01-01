@@ -7,7 +7,20 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # 1. Extract
-df = pd.read_csv("data/fuelprice.csv")
+URL = "https://storage.data.gov.my/commodities/fuelprice.csv"
+df = pd.read_csv(URL)
+print("Downloaded", len(df), "rows")
+
+expected = [
+    "series_type", "date", "ron95", "ron97", "diesel", "diesel_eastmsia",
+    "ron95_budi95", "ron95_skps", "diesel_skds", "diesel_budi",
+]
+
+if list(df.columns) != expected:
+    raise ValueError(f"Columns changed: {list(df.columns)}")
+
+if len(df) < 987:
+    raise ValueError(f"Too few rows: {len(df)}")
 
 # 2. Transform
 df = df.astype(object).where(df.notna(), None)
